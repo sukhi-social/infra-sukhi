@@ -50,14 +50,15 @@ HealthCmd=wget -q -O /dev/null http://127.0.0.1:4000/up
 HealthInterval=15s
 HealthTimeout=3s
 HealthRetries=3
-HealthStartPeriod=90s
+# 版によっては初回の起動で store の索引を作り直す(実測 86〜90 秒、本番はもっと)。戻すときも同じ。
+HealthStartPeriod=300s
 HealthOnFailure=kill
 Notify=healthy
 
 [Service]
 Restart=on-failure
 RestartSec=5
-TimeoutStartSec=180
+TimeoutStartSec=360
 
 [Install]
 WantedBy=default.target
