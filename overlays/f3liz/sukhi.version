@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# この環境が期待する sukhi の版(1 行 1 項目)。bump は scripts/bump-version.rb。
+# dev は main の sha-<commit>、prod はリリースの semver。0 埋めのダイジェストは仮で、同期スクリプトは適用しない。
+# f3liz(sukhi.f3liz.casa)は、sukhi.social の dev と同じ版で始める(箱の専用ユーザーの gitops.env: SUKHI_ENV=f3liz)。bump-dev-auto は dev しか上げないので、ここは手で。
+# {{version}} / {{digest:<name>}} を base の unit が参照する(埋めるのは sukhi-setup の sukhi-render)。
+requires-sync: 1
+version: sha-b852211
+digest.combined:    sha256:35c8bfdeb8c198bd7485aa48619e981750e09c865231cf1890015923942d98a4
+digest.web-next:    sha256:fbf7d035fc1d85e23a304844cc6fc2b20601fa763144914082946e426f47a81a
+digest.anubis:     sha256:023c6a73d30f2a2a90b869098b87146903f99faf5315a836c6b09bd7ae4faced
+digest.translate:   sha256:863638533c9aa805aece3c8edab6797ab8bd909a352915e4028ba95d96164d3e
