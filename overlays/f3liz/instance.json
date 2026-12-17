@@ -1,0 +1,19 @@
+{
+  "site_name": "sukhi.f3liz.casa",
+  "site_logo": "/.sukhi/logo.svg",
+  "site_icon": "/.sukhi/icon.svg",
+  "addons": {
+    "nodeinfo_monitor": false
+  },
+  "frontends": {
+    "web-next": {
+      "url": "http://sukhi-web-next:3000"
+    }
+  },
+  "routes": [
+    {
+      "pattern": "/",
+      "frontend": "web-next"
+    }
+  ]
+}
