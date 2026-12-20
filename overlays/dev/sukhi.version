@@ -4,8 +4,8 @@
 # sukhi.social は公開前なので、いまはこの dev で回す(箱の /etc/sukhi/env=dev)。公開のときに prod へ切り替え、dev の中身は戻す。
 # {{version}} / {{digest:<name>}} を base の unit が参照する(埋めるのは sukhi-setup の sukhi-render)。
 requires-sync: 1
-version: sha-2228439
-digest.combined:    sha256:376803b66c8d60beaa7b1662f27a078540e817403568311a12999b35d1b200fa
+version: sha-875a9ed
+digest.combined:    sha256:82a1a6338ddcca8c3658221a096947ae074eb8a251ddc0dde9dda2825ca963fe
 digest.web-next:    sha256:d3f5ed79b9386d224930207460a34c1a66c2ad6e8f892f17317b6608007e6e1e
 digest.anubis:     sha256:61810c2921481bce9f53672b8b1a096b9936b333e486c6a3af4656f74397179a
 digest.translate:   sha256:1c0c6cd97004852bb0df3988d72aa7ced5ca0fbd90af09d2d802c0d36dcb507c
