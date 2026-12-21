@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Matrix のホームサーバー(sukhi-social/sukhi-matrix)。いまは sukhi.social(dev)だけ。
+# 前段の nginx が /_matrix/ と /.well-known/matrix/ をここへ向ける(docs/MATRIX.md)。
+[Unit]
+Description=sukhi-matrix
+Requires=sukhi-matrix-postgres.service
+After=sukhi-matrix-postgres.service sukhi-gateway.service
+
+[Container]
+ContainerName=sukhi-matrix
+# 版は sukhi.version とは別(sukhi-matrix の main の sha)。最初の image は image workflow の run 50729526104。
+Image=ghcr.io/sukhi-social/sukhi-matrix:sha-97ec5fc@sha256:4907983d29b3b2d10e4e1e9882b170cc91ef5b28baadab84868fbb6334a25c16
+Network=sukhi.network
+UserNS=keep-id:uid=10002,gid=10002
+# すべての Matrix ID と署名に入る。一度動かしたら変えない。
+Environment=MATRIX_SERVER_NAME=sukhi.social
+Environment=SUKHI_ISSUER=https://sukhi.social/
+Environment=SUKHI_CLIENT_ID=sukhi-matrix
+Environment=MATRIX_MEDIA_DIR=/var/lib/sukhi-matrix/media
+Volume=/home/sukhi/sukhi-matrix/media:/var/lib/sukhi-matrix/media:Z
+Secret=matrix_database_url,type=env,target=DATABASE_URL
+Secret=matrix_client_secret,type=env,target=SUKHI_CLIENT_SECRET
+PublishPort=127.0.0.1:8008:4000
+PodmanArgs=--memory=384m --cpus=0.3
+Label=app=sukhi
+DropCapability=ALL
+NoNewPrivileges=true
+HealthCmd=wget -q -O /dev/null http://127.0.0.1:4000/_matrix/client/versions
+HealthInterval=15s
+HealthTimeout=5s
+HealthRetries=3
+HealthStartPeriod=60s
+HealthOnFailure=kill
+Notify=healthy
+
+[Service]
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=180
+
+[Install]
+WantedBy=default.target

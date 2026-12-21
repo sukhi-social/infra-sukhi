@@ -18,8 +18,9 @@ Encoding.default_external = Encoding::UTF_8
 Encoding.default_internal = nil
 Dir.chdir(File.expand_path("..", __dir__))
 
-SIGNER_RE = '^https://github\.com/sukhi-social/sukhi-fedi/\.github/workflows/' \
-            '(release\.yml@refs/tags/v.+|combined-sha\.yml@refs/heads/main)$'
+SIGNER_RE = '^https://github\.com/sukhi-social/' \
+            '(sukhi-fedi/\.github/workflows/(release\.yml@refs/tags/v.+|combined-sha\.yml@refs/heads/main)' \
+            '|sukhi-matrix/\.github/workflows/image\.yml@refs/heads/main)$'
 ZERO = "sha256:#{'0' * 64}"
 SUKHI_IMAGE = %r{\Aghcr\.io/sukhi-social/sukhi-fedi-([a-z0-9-]+):\{\{version\}\}@\{\{digest:([a-z0-9-]+)\}\}\z}.freeze
 PINNED_IMAGE = %r{\A[^@{}]+:[^@:/{}]+@sha256:[0-9a-f]{64}\z}.freeze
@@ -47,20 +48,24 @@ rescue JSON::ParserError => e
   nil
 end
 
+# 一つの環境だけの unit は overlays/<env>/<name>.container に丸ごと置ける(base と同じ名前は不可)。
+env_units = Dir.glob("overlays/*/*.container").sort
+env_units.each { |f| err("#{f}: base/ にある unit は drop-in で変える") if File.file?("base/#{File.basename(f)}") }
+
 # 1. sukhi の image は {{version}} / {{digest:<name>}} の形だけ。ほかは <name>:<tag>@sha256:<64桁>。Image= は base にだけ。
-Dir.glob("overlays/**/*").select { |f| File.file?(f) }.each do |f|
+Dir.glob("overlays/**/*").select { |f| File.file?(f) && !env_units.include?(f) }.each do |f|
   err("#{f}: Image= は base/ の本体にだけ置く(overlay の Image= は版の manifest の外になる)") if lines(f).any? { |l| l.start_with?("Image=") }
 end
 
 names = []
-Dir.glob("base/*.container").sort.each do |f|
+(Dir.glob("base/*.container").sort + env_units).each do |f|
   img = lines(f).find { |l| l.start_with?("Image=") }&.delete_prefix("Image=")
   if img.nil?
     err("#{f}: Image= がない")
   elsif (m = img.match(SUKHI_IMAGE))
     err("#{f}: image 名と {{digest:*}} の名前が違う: #{img}") unless m[1] == m[2]
     names << m[1]
-  elsif img.start_with?("ghcr.io/sukhi-social/")
+  elsif img.start_with?("ghcr.io/sukhi-social/") && !img.start_with?("ghcr.io/sukhi-social/sukhi-matrix:")
     err("#{f}: sukhi の image は ghcr.io/sukhi-social/sukhi-fedi-<name>:{{version}}@{{digest:<name>}} の形にする: #{img}")
   elsif img.match?(PINNED_IMAGE)
     placeholder("#{f}: 仮のダイジェスト(0 埋め)", strict) if img.end_with?("@#{ZERO}")
