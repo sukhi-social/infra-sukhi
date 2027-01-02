@@ -8,8 +8,8 @@ After=sukhi-matrix-postgres.service sukhi-gateway.service
 
 [Container]
 ContainerName=sukhi-matrix
-# 版は sukhi.version とは別(sukhi-matrix の main の sha)。最初の image は image workflow の run 50729526104。
-Image=ghcr.io/sukhi-social/sukhi-matrix:sha-97ec5fc@sha256:4907983d29b3b2d10e4e1e9882b170cc91ef5b28baadab84868fbb6334a25c16
+# 版は sukhi.version とは別(sukhi-matrix の main の sha)。この image は image workflow の run 53225956930。
+Image=ghcr.io/sukhi-social/sukhi-matrix:sha-8e2eb08@sha256:2f4ff6b45789f884df68449cc0337bf60c8482cfb35ce311124b86000226ee9c
 Network=sukhi.network
 UserNS=keep-id:uid=10002,gid=10002
 # すべての Matrix ID と署名に入る。一度動かしたら変えない。
