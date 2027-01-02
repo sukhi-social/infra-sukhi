@@ -35,3 +35,19 @@ secret が無いと **gateway も起動しない**。
 - federation はまだ無い。
 - DB と media のバックアップは未設定。サーバーの署名鍵は DB にある。
 - sukhi-matrix から `https://sukhi.social/` への POST が Anubis を通るかは、箱で確かめる。
+
+## loka(application service)
+
+loka が `@shiro_kodama` と `@musubi_kodama` として話す。**unit の変更をマージする前に**、箱(ユーザー sukhi)で次を済ませる。
+
+    mkdir -p ~/sukhi-matrix/appservices
+    cat > ~/sukhi-matrix/appservices/loka.json <<'JSON'
+    {"id": "loka", "url": null, "sender_localpart": "loka_bot",
+     "namespaces": {"users": [{"exclusive": true, "regex": "@(shiro_kodama|musubi_kodama):sukhi\\.social"}]}}
+    JSON
+    openssl rand -hex 32 | tr -d '\n' | podman secret create matrix_loka_as_token -
+    openssl rand -hex 32 | tr -d '\n' | podman secret create matrix_loka_hs_token -
+
+`matrix_loka_as_token` と同じ値を、ユーザー loka の secret `matrix_as_token` にも入れる(値は画面に出さず、パイプで渡す)。
+`url` が null なので、sukhi-matrix から loka へは何も送らない。
+

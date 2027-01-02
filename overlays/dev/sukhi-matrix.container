@@ -20,6 +20,11 @@ Environment=MATRIX_MEDIA_DIR=/var/lib/sukhi-matrix/media
 Volume=/home/sukhi/sukhi-matrix/media:/var/lib/sukhi-matrix/media:Z
 Secret=matrix_database_url,type=env,target=DATABASE_URL
 Secret=matrix_client_secret,type=env,target=SUKHI_CLIENT_SECRET
+# application service(loka)。登録ファイルにトークンは書かない(docs/MATRIX.md)。
+Environment=MATRIX_APPSERVICE_DIR=/etc/sukhi-matrix/appservices
+Volume=/home/sukhi/sukhi-matrix/appservices:/etc/sukhi-matrix/appservices:ro,Z
+Secret=matrix_loka_as_token,type=env,target=MATRIX_APPSERVICE_LOKA_AS_TOKEN
+Secret=matrix_loka_hs_token,type=env,target=MATRIX_APPSERVICE_LOKA_HS_TOKEN
 PublishPort=127.0.0.1:8008:4000
 PodmanArgs=--memory=384m --cpus=0.3
 Label=app=sukhi
